@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Character Counter | Week 13</title>
+  <link rel="stylesheet" href="week13.css">
+  
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Week 13</a>
+    <header class="page-header">
+      <p class="eyebrow">EXERCISE 01 · REACT FORMS</p>
+      <h1>Live Character Counter</h1>
+      <p>Write a short bio with a maximum of 200 characters. The counter updates as you type and the textarea becomes disabled at the limit.</p>
+    </header>
+    <section class="work-card"><div id="root"></div></section>
+    <footer>React · Week 13 · Web Programming</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.9/babel.min.js"></script>
+  <script type="text/babel">
+const { useState } = React;
+function BioField(){
+  const [bio,setBio]=useState('');const MAX=200;const remaining=MAX-bio.length;
+  return <div>
+    <div className="field"><label htmlFor="bio">Your bio</label><textarea id="bio" className="text-input" rows="5" value={bio} disabled={bio.length>=MAX} onChange={e=>setBio(e.target.value.slice(0,MAX))} placeholder="Write a short introduction…"/></div>
+    <div className="controls" style={{justifyContent:'space-between'}}><strong style={{color:remaining<20?'#b42335':'#64758d'}}>{bio.length} / {MAX}</strong><span className="muted">{remaining} characters remaining</span></div>
+    {bio.length>=MAX&&<p className="notice">You reached the 200-character limit. Clear the text to edit again.</p>}
+    <button className="secondary" style={{marginTop:12}} onClick={()=>setBio('')} disabled={!bio}>Clear bio</button>
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<BioField/>);
+  </script>
+</body>
+</html>

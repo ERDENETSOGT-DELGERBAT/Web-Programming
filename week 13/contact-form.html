@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form with Validation | Week 13</title>
+  <link rel="stylesheet" href="week13.css">
+  
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Week 13</a>
+    <header class="page-header">
+      <p class="eyebrow">EXERCISE 02 · REACT FORMS</p>
+      <h1>Contact Form with Validation</h1>
+      <p>Enter your name, email, and message. Each required field is validated and errors appear beside the relevant field.</p>
+    </header>
+    <section class="work-card"><div id="root"></div></section>
+    <footer>React · Week 13 · Web Programming</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.9/babel.min.js"></script>
+  <script type="text/babel">
+const { useState } = React;
+const empty={name:'',email:'',message:''};
+function ContactForm(){
+  const [form,setForm]=useState(empty);const [errors,setErrors]=useState({});const [submittedName,setSubmittedName]=useState('');
+  function handleChange(e){const {name,value}=e.target;setForm(old=>({...old,[name]:value}));setErrors(old=>({...old,[name]:''}));}
+  function handleSubmit(e){e.preventDefault();const next={};if(!form.name.trim())next.name='Name is required.';if(!form.email.trim())next.email='Email is required.';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))next.email='Enter a valid email address.';if(!form.message.trim())next.message='Message is required.';setErrors(next);if(Object.keys(next).length)return;setSubmittedName(form.name.trim());setForm(empty);}
+  if(submittedName)return <div className="success" role="status"><h2>Thank you, {submittedName}!</h2><p>Your form was submitted successfully.</p><button onClick={()=>setSubmittedName('')}>Send another message</button></div>;
+  return <form onSubmit={handleSubmit} noValidate>
+    <div className="field"><label htmlFor="name">Name</label><input id="name" name="name" className={'text-input '+(errors.name?'field-error':'')} value={form.name} onChange={handleChange} placeholder="Your name"/>{errors.name&&<p className="error">{errors.name}</p>}</div>
+    <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" className={'text-input '+(errors.email?'field-error':'')} value={form.email} onChange={handleChange} placeholder="you@example.com"/>{errors.email&&<p className="error">{errors.email}</p>}</div>
+    <div className="field"><label htmlFor="message">Message</label><textarea id="message" name="message" rows="5" className={'text-input '+(errors.message?'field-error':'')} value={form.message} onChange={handleChange} placeholder="Write your message…"/>{errors.message&&<p className="error">{errors.message}</p>}</div>
+    <button type="submit">Send</button>
+  </form>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<ContactForm/>);
+  </script>
+</body>
+</html>

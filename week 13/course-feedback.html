@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Feedback Form | Week 13</title>
+  <link rel="stylesheet" href="week13.css">
+  
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Week 13</a>
+    <header class="page-header">
+      <p class="eyebrow">PRACTICE CHALLENGE · REACT FORMS</p>
+      <h1>Course Feedback Form</h1>
+      <p>Complete the required fields, choose a rating, select any topics covered well, and submit your feedback.</p>
+    </header>
+    <section class="work-card"><div id="root"></div></section>
+    <footer>React · Week 13 · Web Programming</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.9/babel.min.js"></script>
+  <script type="text/babel">
+const { useState } = React;
+const initial={name:'',studentId:'',rating:'',topics:[],comments:''};
+function CourseFeedbackForm(){
+  const [form,setForm]=useState(initial);const [thanks,setThanks]=useState('');const [errors,setErrors]=useState({});
+  const requiredValid=Boolean(form.name.trim()&&/^\d{8}$/.test(form.studentId)&&form.rating);
+  function update(key,value){setForm(old=>({...old,[key]:value}));}
+  function toggleTopic(topic,checked){update('topics',checked?[...form.topics,topic]:form.topics.filter(t=>t!==topic));}
+  function submit(e){e.preventDefault();const next={};if(!form.name.trim())next.name='Student name is required.';if(!/^\d{8}$/.test(form.studentId))next.studentId='Student ID must contain exactly 8 digits.';if(!form.rating)next.rating='Please choose a rating.';setErrors(next);if(Object.keys(next).length)return;setThanks(form.name.trim());}
+  if(thanks)return <div className="success"><h2>Thank you, {thanks}!</h2><p>Your course feedback has been recorded in this demo.</p><button onClick={()=>{setForm(initial);setErrors({});setThanks('');}}>Submit another response</button></div>;
+  return <form onSubmit={submit} noValidate>
+    <div className="field"><label htmlFor="student-name">Student Name *</label><input id="student-name" className="text-input" value={form.name} onChange={e=>update('name',e.target.value)} placeholder="Your name"/>{errors.name&&<p className="error">{errors.name}</p>}</div>
+    <div className="field"><label htmlFor="student-id">Student ID (8 digits) *</label><input id="student-id" className="text-input" type="number" min="10000000" max="99999999" value={form.studentId} onChange={e=>update('studentId',e.target.value)} placeholder="8-digit student ID"/>{errors.studentId&&<p className="error">{errors.studentId}</p>}</div>
+    <div className="field"><span className="field-label">Rating *</span><div className="radio-row">{[{v:'5',t:'⭐⭐⭐⭐⭐'},{v:'4',t:'⭐⭐⭐⭐'},{v:'3',t:'⭐⭐⭐'}].map(r=><label key={r.v}><input type="radio" name="rating" value={r.v} checked={form.rating===r.v} onChange={()=>update('rating',r.v)}/>{r.t}</label>)}</div>{errors.rating&&<p className="error">{errors.rating}</p>}</div>
+    <div className="field"><span className="field-label">Topics Covered Well (optional)</span><div className="check-row">{['HTML','CSS','JavaScript','Git','React'].map(topic=><label key={topic}><input type="checkbox" checked={form.topics.includes(topic)} onChange={e=>toggleTopic(topic,e.target.checked)}/>{topic}</label>)}</div></div>
+    <div className="field"><label htmlFor="comments">Comments (maximum 300 characters)</label><textarea id="comments" className="text-input" rows="4" maxLength="300" value={form.comments} onChange={e=>update('comments',e.target.value.slice(0,300))} placeholder="Share your feedback…"/><span className="muted">{form.comments.length} / 300</span></div>
+    <button type="submit" disabled={!requiredValid}>Submit feedback</button>
+    {!requiredValid&&<p className="muted" style={{fontSize:13}}>Complete your name, 8-digit student ID, and rating to enable submission.</p>}
+  </form>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<CourseFeedbackForm/>);
+  </script>
+</body>
+</html>

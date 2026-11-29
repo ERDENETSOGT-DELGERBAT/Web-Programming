@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch with Cleanup | Week 13</title>
+  <link rel="stylesheet" href="week13.css">
+  
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Week 13</a>
+    <header class="page-header">
+      <p class="eyebrow">EXERCISE 03 · REACT EFFECTS</p>
+      <h1>Stopwatch with Cleanup</h1>
+      <p>Start, stop, and reset the stopwatch. The interval is cleared whenever it stops or the component unmounts.</p>
+    </header>
+    <section class="work-card"><div id="root"></div></section>
+    <footer>React · Week 13 · Web Programming</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.9/babel.min.js"></script>
+  <script type="text/babel">
+const { useEffect, useState } = React;
+function Stopwatch(){
+  const [seconds,setSeconds]=useState(0);
+  const [running,setRunning]=useState(false);
+  useEffect(()=>{
+    if(!running) return;
+    const intervalId=setInterval(()=>setSeconds(value=>value+1),1000);
+    return ()=>clearInterval(intervalId);
+  },[running]);
+  const minutes=String(Math.floor(seconds/60)).padStart(2,'0');
+  const remainder=String(seconds%60).padStart(2,'0');
+  return <div className="demo-panel">
+    <p className="eyebrow">STOPWATCH</p><div className="big-number" aria-live="polite">{minutes}:{remainder}</div>
+    <p className="muted">{running?'Stopwatch is running.':'Stopwatch is stopped.'}</p>
+    <div className="controls">
+      <button onClick={()=>setRunning(true)} disabled={running}>Start</button>
+      <button className="secondary" onClick={()=>setRunning(false)} disabled={!running}>Stop</button>
+      <button className="danger" onClick={()=>{setRunning(false);setSeconds(0);}}>Reset</button>
+    </div>
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Stopwatch/>);
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile Editor | Week 13</title>
+  <link rel="stylesheet" href="week13.css">
+  
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Week 13</a>
+    <header class="page-header">
+      <p class="eyebrow">HOMEWORK · REACT FORMS</p>
+      <h1>Student Profile Editor</h1>
+      <p>Complete the student profile, choose a photo, add skill tags, and preview the finished profile after validation.</p>
+    </header>
+    <section class="work-card"><div id="root"></div></section>
+    <footer>React · Week 13 · Web Programming</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.9/babel.min.js"></script>
+  <script type="text/babel">
+const { useEffect, useState } = React;
+const empty={name:'',studentId:'',major:'',year:'',bio:''};
+function StudentProfileEditor(){
+  const [form,setForm]=useState(empty);const [photo,setPhoto]=useState(null);const [photoUrl,setPhotoUrl]=useState('');
+  const [skillInput,setSkillInput]=useState('');const [skills,setSkills]=useState([]);const [errors,setErrors]=useState({});const [profile,setProfile]=useState(null);
+  useEffect(()=>{if(!photo){setPhotoUrl('');return;}const url=URL.createObjectURL(photo);setPhotoUrl(url);return()=>URL.revokeObjectURL(url);},[photo]);
+  function update(key,value){setForm(old=>({...old,[key]:value}));setErrors(old=>({...old,[key]:''}));}
+  function addSkill(e){if(e.key!=='Enter')return;e.preventDefault();const value=skillInput.trim();if(value&&!skills.some(s=>s.toLowerCase()===value.toLowerCase()))setSkills(old=>[...old,value]);setSkillInput('');}
+  function removeSkill(skill){setSkills(old=>old.filter(s=>s!==skill));}
+  function submit(e){e.preventDefault();const next={};if(!form.name.trim())next.name='Name is required.';if(!/^\d{10}$/.test(form.studentId))next.studentId='Student ID must contain exactly 10 digits.';if(!form.major)next.major='Choose a major.';if(!form.year)next.year='Choose your year.';if(!form.bio.trim()||form.bio.length>=200)next.bio='Bio is required and must be under 200 characters.';if(!photo)next.photo='Choose a profile photo.';setErrors(next);if(Object.keys(next).length)return;setProfile({...form,photoUrl,skills:[...skills]});}
+  return <div>
+    <form onSubmit={submit} noValidate>
+      <div className="field"><label htmlFor="profile-name">Name *</label><input id="profile-name" className="text-input" value={form.name} onChange={e=>update('name',e.target.value)} placeholder="Full name"/>{errors.name&&<p className="error">{errors.name}</p>}</div>
+      <div className="field"><label htmlFor="profile-id">Student ID (10 digits) *</label><input id="profile-id" className="text-input" inputMode="numeric" maxLength="10" value={form.studentId} onChange={e=>update('studentId',e.target.value.replace(/\D/g,'').slice(0,10))} placeholder="Enter 10 digits"/>{errors.studentId&&<p className="error">{errors.studentId}</p>}</div>
+      <div className="field"><label htmlFor="major">Major *</label><select id="major" className="text-input" value={form.major} onChange={e=>update('major',e.target.value)}><option value="">Select a major</option><option>Computer Engineering</option><option>Software Engineering</option><option>Artificial Intelligence</option><option>Business Administration</option><option>Other</option></select>{errors.major&&<p className="error">{errors.major}</p>}</div>
+      <div className="field"><span className="field-label">Year *</span><div className="radio-row">{['1','2','3','4'].map(year=><label key={year}><input type="radio" name="year" checked={form.year===year} onChange={()=>update('year',year)}/>Year {year}</label>)}</div>{errors.year&&<p className="error">{errors.year}</p>}</div>
+      <div className="field"><label htmlFor="bio">Bio * (under 200 characters)</label><textarea id="bio" className="text-input" rows="4" maxLength="199" value={form.bio} onChange={e=>update('bio',e.target.value)} placeholder="Write a short bio…"/><span className="muted">{form.bio.length} / 199</span>{errors.bio&&<p className="error">{errors.bio}</p>}</div>
+      <div className="field"><label htmlFor="photo">Profile Photo *</label><input id="photo" type="file" accept="image/*" onChange={e=>setPhoto(e.target.files?.[0]||null)}/>{errors.photo&&<p className="error">{errors.photo}</p>}{photoUrl&&<img className="avatar" src={photoUrl} alt="Selected profile preview"/>}</div>
+      <div className="field"><label htmlFor="skill-input">Skills (press Enter to add)</label><input id="skill-input" className="text-input" value={skillInput} onChange={e=>setSkillInput(e.target.value)} onKeyDown={addSkill} placeholder="e.g. React"/><div className="skill-tags">{skills.map(skill=><span className="skill-tag" key={skill}>{skill} <button type="button" aria-label={'Remove '+skill} onClick={()=>removeSkill(skill)}>×</button></span>)}</div></div>
+      <button type="submit">Create Profile Preview</button>
+    </form>
+    {profile&&<section className="profile-preview" aria-live="polite"><p className="eyebrow">PROFILE PREVIEW</p><div className="profile-top"><img className="avatar" src={profile.photoUrl} alt={profile.name+' profile photo'}/><div><h2>{profile.name}</h2><p className="muted">ID {profile.studentId} · Year {profile.year}</p><strong>{profile.major}</strong></div></div><p>{profile.bio}</p><div className="skill-tags">{profile.skills.map(skill=><span className="skill-tag" key={skill}>{skill}</span>)}</div></section>}
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<StudentProfileEditor/>);
+  </script>
+</body>
+</html>

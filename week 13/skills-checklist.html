@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills Checklist with Counter | Week 13</title>
+  <link rel="stylesheet" href="week13.css">
+  
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Week 13</a>
+    <header class="page-header">
+      <p class="eyebrow">EXERCISE 03 · REACT FORMS</p>
+      <h1>Skills Checklist with Counter</h1>
+      <p>Select programming skills and watch the selected count update. A warning appears when more than three skills are selected.</p>
+    </header>
+    <section class="work-card"><div id="root"></div></section>
+    <footer>React · Week 13 · Web Programming</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.9/babel.min.js"></script>
+  <script type="text/babel">
+const { useState } = React;
+const SKILLS=['HTML','CSS','JavaScript','React','Node.js','Python'];
+function SkillPicker(){
+  const [selected,setSelected]=useState([]);
+  function toggle(skill,checked){setSelected(previous=>checked?[...previous,skill]:previous.filter(item=>item!==skill));}
+  return <div>
+    <p className="stat" aria-live="polite">Selected: {selected.length} / 3</p>
+    {selected.length>3&&<p className="error" role="alert">Please select at most 3 skills.</p>}
+    <div className="check-row" style={{flexDirection:'column',alignItems:'stretch'}}>
+      {SKILLS.map(skill=><label key={skill}><input type="checkbox" checked={selected.includes(skill)} onChange={e=>toggle(skill,e.target.checked)}/>{skill}</label>)}
+    </div>
+    <div className="divider"></div><p><strong>Selected skills:</strong> {selected.length?selected.join(', '):'None yet'}</p>
+    <button className="secondary" onClick={()=>setSelected([])} disabled={!selected.length}>Clear selection</button>
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<SkillPicker/>);
+  </script>
+</body>
+</html>
