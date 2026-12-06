@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Async useEffect | Week 14</title><link rel="stylesheet" href="week14.css"></head><body><main class="container"><a class="back-link" href="index.html">← Back to Week 14</a><header class="page-header"><p class="eyebrow">FRIDAY · PRACTICE EXERCISE 01</p><h1>Async useEffect</h1></header><section class="content-card"><h2>Why can't you mark the useEffect callback itself as async?</h2><div class="answer"><p>An async function always returns a Promise. React expects an effect to return nothing or a cleanup function, not a Promise. Define an async function inside the effect, call it, and return cleanup from the effect itself.</p></div><pre><code>useEffect(() =&gt; {
+  async function loadData() {
+    const response = await fetch(url);
+    const data = await response.json();
+    setData(data);
+  }
+
+  loadData();
+  return () =&gt; controller.abort();
+}, []);</code></pre></section><footer>Web Programming · Week 14</footer></main></body></html>

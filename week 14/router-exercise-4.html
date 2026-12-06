@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nested Routes and Outlet | Week 14</title><link rel="stylesheet" href="week14.css"></head><body><main class="container"><a class="back-link" href="index.html">← Back to Week 14</a><header class="page-header"><p class="eyebrow">MONDAY · PRACTICE EXERCISE 04</p><h1>Nested Routes and Outlet</h1></header><section class="content-card"><h2>What is the purpose of <code>&lt;Outlet /&gt;</code>, and where does it go?</h2><div class="answer"><p><code>&lt;Outlet /&gt;</code> is the placeholder inside a parent layout where React Router renders the matched child route. Place it between shared layout elements such as the navigation and footer.</p></div><pre><code>import { Outlet } from &#x27;react-router-dom&#x27;;
+
+function Layout() {
+  return (
+    &lt;&gt;
+      &lt;Navbar /&gt;
+      &lt;main&gt;&lt;Outlet /&gt;&lt;/main&gt;
+      &lt;Footer /&gt;
+    &lt;/&gt;
+  );
+}</code></pre></section><footer>Web Programming · Week 14</footer></main></body></html>

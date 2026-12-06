@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JSON.parse vs. response.json() | Week 14</title><link rel="stylesheet" href="week14.css"></head><body><main class="container"><a class="back-link" href="index.html">← Back to Week 14</a><header class="page-header"><p class="eyebrow">FRIDAY · PRACTICE EXERCISE 03</p><h1>JSON.parse vs. response.json()</h1></header><section class="content-card"><h2>What is the difference between <code>JSON.parse(text)</code> and <code>response.json()</code>?</h2><div class="answer"><p><code>response.json()</code> reads a Fetch response body stream and parses it as JSON, returning a Promise. <code>JSON.parse(text)</code> synchronously parses a string already held in memory. In a fetch workflow, use <code>await response.json()</code>.</p></div><pre><code>const response = await fetch(url);
+const data = await response.json();
+
+// JSON.parse is for an existing string:
+const object = JSON.parse(text);</code></pre></section><footer>Web Programming · Week 14</footer></main></body></html>

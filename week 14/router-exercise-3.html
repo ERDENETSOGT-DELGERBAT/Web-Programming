@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Navigate with Replace | Week 14</title><link rel="stylesheet" href="week14.css"></head><body><main class="container"><a class="back-link" href="index.html">← Back to Week 14</a><header class="page-header"><p class="eyebrow">MONDAY · PRACTICE EXERCISE 03</p><h1>Navigate with Replace</h1></header><section class="content-card"><h2>After a form submission succeeds, redirect to <code>/success</code> and prevent the Back button from returning to the form. What navigation call should you use?</h2><div class="answer"><p>Use <code>navigate('/success', { replace: true })</code>. The current history entry is replaced instead of adding a new entry.</p></div><pre><code>import { useNavigate } from &#x27;react-router-dom&#x27;;
+
+const navigate = useNavigate();
+
+function handleSuccess() {
+  navigate(&#x27;/success&#x27;, { replace: true });
+}</code></pre></section><footer>Web Programming · Week 14</footer></main></body></html>

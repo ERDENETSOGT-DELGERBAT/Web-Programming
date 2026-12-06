@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fetch Post #1 | Week 14</title><link rel="stylesheet" href="week14.css"></head><body><main class="container"><a class="back-link" href="index.html">← Back to Week 14</a><header class="page-header"><p class="eyebrow">FRIDAY · PRACTICE EXERCISE 02</p><h1>Fetch Post #1</h1></header><section class="content-card"><h2>Write a component that fetches post #1 from JSONPlaceholder when it mounts and shows the title or an error message.</h2><div class="answer"><p>Fetch inside an inner async function, check <code>response.ok</code>, and use an AbortController so the request can be cancelled if the component unmounts.</p></div><pre><code>const controller = new AbortController();
+
+useEffect(() =&gt; {
+  async function load() {
+    try {
+      const response = await fetch(
+        &quot;https://jsonplaceholder.typicode.com/posts/1&quot;,
+        { signal: controller.signal }
+      );
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      setPost(await response.json());
+    } catch (error) {
+      if (error.name !== &quot;AbortError&quot;) setError(error.message);
+    }
+  }
+  load();
+  return () =&gt; controller.abort();
+}, []);</code></pre></section><footer>Web Programming · Week 14</footer></main></body></html>

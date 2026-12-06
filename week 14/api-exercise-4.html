@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Check Response Status and Headers | Week 14</title><link rel="stylesheet" href="week14.css"></head><body><main class="container"><a class="back-link" href="index.html">← Back to Week 14</a><header class="page-header"><p class="eyebrow">FRIDAY · PRACTICE EXERCISE 04</p><h1>Check Response Status and Headers</h1></header><section class="content-card"><h2>Your fetch succeeds with HTTP 200 but the data looks wrong. How do you check the status code and content type programmatically?</h2><div class="answer"><p>Read <code>response.status</code> and <code>response.headers.get("content-type")</code>. Check <code>response.ok</code> before parsing; it is true for HTTP status codes from 200 through 299.</p></div><pre><code>const response = await fetch(&quot;/api/data&quot;);
+console.log(response.status);
+console.log(response.headers.get(&quot;content-type&quot;));
+
+if (!response.ok) {
+  throw new Error(`HTTP error: ${response.status}`);
+}
+const data = await response.json();</code></pre></section><footer>Web Programming · Week 14</footer></main></body></html>
