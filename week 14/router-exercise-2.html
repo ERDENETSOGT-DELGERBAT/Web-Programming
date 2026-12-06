@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Reading URL Parameters | Week 14</title>
+  <link rel="stylesheet" href="week14.css">
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Week 14</a>
+    <header class="page-header">
+      <p class="eyebrow">MONDAY · PRACTICE EXERCISE 02</p>
+      <h1>Reading URL Parameters</h1>
+      <p class="demo-instructions">Enter a product ID and review ID, then open a dynamic nested route. The matched URL parameters are displayed as strings.</p>
+    </header>
+    <section class="demo-card">
+      <div id="params-demo">
+  <form class="demo-form" id="params-form">
+    <div><label for="product-id">Product ID</label><input id="product-id" value="42" required></div>
+    <div><label for="review-id">Review ID</label><input id="review-id" value="7" required></div>
+    <button type="submit">Open review route</button>
+  </form>
+  <div id="params-output" class="demo-result" aria-live="polite">Enter IDs and open the nested route.</div>
+  <details class="content-card"><summary><strong>React Router v6 pattern</strong></summary><pre>import { useParams } from 'react-router-dom';
+
+function ReviewDetail() {
+  const { productId, reviewId } = useParams();
+  return &lt;h2&gt;Review {reviewId} for Product {productId}&lt;/h2&gt;;
+}
+
+&lt;Route path="/products/:productId/reviews/:reviewId" element={&lt;ReviewDetail /&gt;} /&gt;</pre></details>
+</div>
+    </section>
+    <footer>Web Programming · Week 14</footer>
+  </main>
+  <script>
+(() => {
+ const form=document.getElementById('params-form'); const output=document.getElementById('params-output');
+ function currentRoute(){return location.hash.replace(/^#/, '') || '/';}
+ function render(){const match=currentRoute().match(/^\/products\/([^/]+)\/reviews\/([^/]+)$/); if(match){const p=decodeURIComponent(match[1]),r=decodeURIComponent(match[2]);output.innerHTML=`<p class="eyebrow">DYNAMIC ROUTE MATCHED</p><h2>Review ${escapeHtml(r)} for Product ${escapeHtml(p)}</h2><div class="demo-stat-grid"><div class="demo-stat"><span>productId</span><strong>${escapeHtml(p)}</strong><small>type: string</small></div><div class="demo-stat"><span>reviewId</span><strong>${escapeHtml(r)}</strong><small>type: string</small></div></div><button id="try-again" type="button">← Try another route</button>`;document.getElementById('try-again').addEventListener('click',()=>navigate('/'));}else{output.textContent='Route: '+currentRoute()+' — Enter IDs and open the nested route.';}}
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function navigate(path){history.pushState({},'',`#${path}`);render();}
+ form.addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('product-id').value.trim(),r=document.getElementById('review-id').value.trim();if(p&&r)navigate(`/products/${encodeURIComponent(p)}/reviews/${encodeURIComponent(r)}`);});
+ addEventListener('popstate',render);addEventListener('hashchange',render);render();
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Build a Simple Node.js Server | Week 15</title><link rel="stylesheet" href="week15.css">
+</head>
+<body><main class="container">
+  <a class="back-link" href="index.html">← Back to Week 15</a>
+  <header class="page-header"><p class="eyebrow">NODE.JS LAB · 25%</p><h1>Build a Simple Node.js Server</h1><p>This lab includes the actual Node.js HTTP server. Deploy it as a web service, then use this page to send real HTTP requests to its endpoints.</p></header>
+
+  <section class="work-card">
+    <h2>Connect to the live server</h2>
+    <p>After deploying the Node.js project, paste the service URL provided by your host below. Do not add a route path such as <code>/time</code>.</p>
+    <label for="server-url">Node.js server URL</label>
+    <input id="server-url" type="url" placeholder="https://your-service.onrender.com" autocomplete="url">
+    <p class="note">For local testing, use <code>http://localhost:3000</code> while the server is running on your computer.</p>
+    <button id="save-url" type="button">Save server URL</button>
+    <p id="connection-status" class="status" aria-live="polite">No server URL saved yet.</p>
+  </section>
+
+  <section class="work-card">
+    <h2>Send real requests</h2>
+    <p>Each button sends a <code>fetch()</code> request to your Node.js server and displays the actual HTTP status, content type, and response body. These are not simulated responses.</p>
+    <div class="button-row">
+      <button type="button" data-route="/">GET /</button>
+      <button type="button" data-route="/time">GET /time</button>
+      <button type="button" data-route="/data">GET /data</button>
+      <button type="button" data-route="/health">GET /health</button>
+      <button type="button" class="secondary" data-route="/not-a-route">GET unknown route</button>
+    </div>
+    <div id="route-result" class="output" aria-live="polite">Connect to your deployed server, then choose an endpoint.</div>
+  </section>
+
+  <section class="work-card">
+    <h2>Server project files</h2>
+    <p>The actual runnable Node.js project is in <code>node-projects/node-lab/</code>.</p>
+    <table class="data-table"><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody>
+      <tr><td><code>server.js</code></td><td>Creates and runs the HTTP server and its routes.</td></tr>
+      <tr><td><code>data.json</code></td><td>JSON data returned by GET /data.</td></tr>
+      <tr><td><code>package.json</code></td><td>Defines the real start command and dotenv dependency.</td></tr>
+      <tr><td><code>.env.example</code></td><td>Optional PORT setting for local use.</td></tr>
+      <tr><td><code>.gitignore</code></td><td>Prevents node_modules and .env from being committed.</td></tr>
+    </tbody></table>
+    <div class="inline-links">
+      <a href="node-projects/node-lab/server.js">View server.js</a>
+      <a href="node-projects/node-lab/package.json">View package.json</a>
+      <a href="node-projects/node-lab/data.json">View data.json</a>
+    </div>
+  </section>
+
+  <footer>Node.js · Web Programming · Week 15</footer>
+</main>
+<script>
+(() => {
+ const input=document.getElementById('server-url');
+ const status=document.getElementById('connection-status');
+ const output=document.getElementById('route-result');
+ const saved=localStorage.getItem('week15-node-server-url')||'';
+ input.value=saved;
+ status.textContent=saved?`Saved server: ${saved}`:'No server URL saved yet.';
+ function baseUrl(){return input.value.trim().replace(/\/+$/,'');}
+ document.getElementById('save-url').addEventListener('click',()=>{
+  const value=baseUrl();
+  if(!value){status.textContent='Enter the server URL first.';return;}
+  try{new URL(value);}catch{status.textContent='Enter a valid URL including https://';return;}
+  localStorage.setItem('week15-node-server-url',value);
+  status.textContent=`Saved server: ${value}`;
+ });
+ document.querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',async()=>{
+  const base=baseUrl();
+  if(!base){output.textContent='Enter and save the deployed Node.js server URL first.';return;}
+  let url;
+  try{url=new URL(base+button.dataset.route);}catch{output.textContent='Invalid server URL.';return;}
+  output.textContent=`Sending GET ${url.href} …`;
+  button.disabled=true;
+  try{
+   const response=await fetch(url.href,{method:'GET'});
+   const contentType=response.headers.get('content-type')||'Not provided';
+   const body=await response.text();
+   output.textContent=`GET ${url.pathname}\n\nHTTP status: ${response.status}\nresponse.ok: ${response.ok}\nContent-Type: ${contentType}\n\nActual server response:\n${body}`;
+  }catch(error){output.textContent=`Request failed: ${error.message}\n\nCheck that the server has been deployed, is awake, and allows browser requests (CORS).`;
+  }finally{button.disabled=false;}
+ }));
+})();
+</script>
+</body></html>

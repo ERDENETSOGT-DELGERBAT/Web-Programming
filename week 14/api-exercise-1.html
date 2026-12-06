@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="color-scheme" content="light"><title>Fetch Inside useEffect | Week 14</title><link rel="stylesheet" href="week14.css"></head>
+<body><main class="container"><a class="back-link" href="index.html">← Back to Week 14</a><header class="page-header"><p class="eyebrow">FRIDAY · PRACTICE EXERCISE 01</p><h1>Fetch Inside useEffect</h1><p class="demo-instructions">Change the post number and fetch a new record. The browser demo aborts an older request when a newer request starts. The React useEffect implementation is shown below.</p></header><section class="demo-card"><div>
+ <div class="toolbar"><div><label for="post-id">Post number (1–100)</label><input id="post-id" type="number" min="1" max="100" value="1"></div><button id="fetch-post">Fetch post</button></div>
+ <div id="post-result" aria-live="polite" class="status">Choose a post number and fetch it.</div>
+ <details class="content-card"><summary><strong>React useEffect pattern</strong></summary><pre>useEffect(() => {
+  const controller = new AbortController();
+  async function load() {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    setData(await response.json());
+  }
+  load();
+  return () => controller.abort();
+}, [url]);</pre></details>
+</div></section><footer>Web Programming · Week 14</footer></main><script>
+(() => {
+ const input=document.getElementById('post-id'),button=document.getElementById('fetch-post'),out=document.getElementById('post-result');let controller=null;
+ async function load(){const id=Math.min(100,Math.max(1,Number(input.value)||1));input.value=id;if(controller)controller.abort();controller=new AbortController();const current=controller;button.disabled=true;out.className='status';out.innerHTML='<span class="spinner"></span>Loading post…';try{const response=await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`,{signal:current.signal});if(!response.ok)throw new Error(`HTTP ${response.status}`);const post=await response.json();out.className='demo-result';out.innerHTML=`<p class="eyebrow">POST #${post.id} · USER ${post.userId}</p><h2>${escapeHtml(post.title)}</h2><p>${escapeHtml(post.body)}</p>`;}catch(error){if(error.name!=='AbortError'){out.className='error';out.textContent=`Could not fetch post: ${error.message}`;}}finally{if(controller===current)button.disabled=false;}}
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ button.addEventListener('click',load);addEventListener('beforeunload',()=>controller?.abort());load();
+})();
+</script></body></html>

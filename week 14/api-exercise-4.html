@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="color-scheme" content="light"><title>Check Response Status and Headers | Week 14</title><link rel="stylesheet" href="week14.css"></head>
+<body><main class="container"><a class="back-link" href="index.html">← Back to Week 14</a><header class="page-header"><p class="eyebrow">FRIDAY · PRACTICE EXERCISE 04</p><h1>Check Response Status and Headers</h1><p class="demo-instructions">Choose a real JSONPlaceholder endpoint and inspect its HTTP status, response.ok value, content type, and response body.</p></header><section class="demo-card"><div><label for="endpoint-choice">Request to inspect</label><select id="endpoint-choice"><option value="https://jsonplaceholder.typicode.com/posts/1">Successful JSON · HTTP 200</option><option value="https://jsonplaceholder.typicode.com/posts/99999999">Missing post · HTTP 404</option><option value="https://jsonplaceholder.typicode.com/users/1">User JSON · HTTP 200</option></select><div class="demo-actions"><button id="inspect-response">Send request and inspect</button></div><div id="inspect-output" class="status" aria-live="polite">Choose a request and inspect its actual response.</div>
+<details class="content-card"><summary><strong>Response inspection pattern</strong></summary><pre>const res = await fetch(url);
+console.log(res.status);
+console.log(res.headers.get('content-type'));
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+const data = await res.json();</pre></details></div></section><footer>Web Programming · Week 14</footer></main><script>
+(() => {
+ const select=document.getElementById('endpoint-choice'),button=document.getElementById('inspect-response'),out=document.getElementById('inspect-output');
+ button.addEventListener('click',async()=>{button.disabled=true;out.className='status';out.innerHTML='<span class="spinner"></span>Sending request…';try{const res=await fetch(select.value);const contentType=res.headers.get('content-type')||'Not provided';let body;if(contentType.includes('application/json'))body=JSON.stringify(await res.json(),null,2);else body=await res.text();out.className='demo-result';out.innerHTML=`<div class="demo-stat-grid"><div class="demo-stat"><span>HTTP status</span><strong>${res.status}</strong></div><div class="demo-stat"><span>response.ok</span><strong>${res.ok}</strong></div><div class="demo-stat"><span>Content-Type</span><strong>${esc(contentType)}</strong></div></div><h3>Actual response body</h3><pre class="demo-output">${esc(body)}</pre>`;}catch(e){out.className='error';out.textContent=`Request failed: ${e.message}`;}finally{button.disabled=false;}});
+ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+})();
+</script></body></html>

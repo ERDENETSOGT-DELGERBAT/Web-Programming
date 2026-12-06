@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: week15-node-lab
+    runtime: node
+    plan: free
+    rootDir: "week 15/node-projects/node-lab"
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health

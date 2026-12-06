@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Course Catalog App | Week 14</title>
+  <link rel="stylesheet" href="week14.css">
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Week 14</a>
+    <header class="page-header">
+      <p class="eyebrow">MONDAY · PRACTICE CHALLENGE</p>
+      <h1>Course Catalog App</h1>
+      <p class="demo-instructions">Explore five courses, open dynamic course details, navigate between Home and About, and test the 404 route. The demo is self-contained and works without external CDN scripts.</p>
+    </header>
+    <section class="demo-card">
+      <div class="router-app" id="catalog-app">
+  <h2>Gachon University Course Catalog</h2>
+  <nav class="demo-nav" aria-label="Course catalog navigation">
+    <a href="#/" data-nav="/">Home</a><a href="#/courses" data-nav="/courses">Courses</a><a href="#/about" data-nav="/about">About</a>
+  </nav>
+  <div class="router-outlet" id="catalog-outlet" aria-live="polite"></div>
+  <details class="content-card"><summary><strong>React Router v6 route structure</strong></summary><pre>&lt;HashRouter&gt;
+  &lt;Routes&gt;
+    &lt;Route element={&lt;Layout /&gt;}&gt;
+      &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+      &lt;Route path="/courses" element={&lt;Courses /&gt;} /&gt;
+      &lt;Route path="/courses/:id" element={&lt;CourseDetail /&gt;} /&gt;
+      &lt;Route path="/about" element={&lt;About /&gt;} /&gt;
+      &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+    &lt;/Route&gt;
+  &lt;/Routes&gt;
+&lt;/HashRouter&gt;</pre></details>
+</div>
+    </section>
+    <footer>Web Programming · Week 14</footer>
+  </main>
+  <script>
+(() => {
+ const courses=[
+ {id:1,title:'Web Programming',instructor:'Dr. Toshpulatov',credits:3,description:'Build interactive websites and React applications using modern web technologies.'},
+ {id:2,title:'Database Systems',instructor:'Dr. Kim',credits:3,description:'Learn relational database design, SQL queries, and data management.'},
+ {id:3,title:'Mobile App Development',instructor:'Dr. Lee',credits:2,description:'Explore the foundations of mobile application design and development.'},
+ {id:4,title:'Computer Networks',instructor:'To be announced',credits:3,description:'Study network architecture, protocols, and communication systems.'},
+ {id:5,title:'Operating Systems',instructor:'To be announced',credits:3,description:'Explore processes, memory, filesystems, and operating system fundamentals.'}
+ ];
+ const outlet=document.getElementById('catalog-outlet');const nav=document.querySelectorAll('[data-nav]');
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function getPath(){return decodeURI(location.hash.replace(/^#/, '')||'/');}
+ function go(path){history.pushState({},'',`#${path}`);render();}
+ function render(){const path=getPath();nav.forEach(a=>a.classList.toggle('active',a.dataset.nav===path || (path.startsWith('/courses/')&&a.dataset.nav==='/courses')));
+ if(path==='/'){outlet.innerHTML='<h2>Welcome</h2><p>Explore the courses in this catalog.</p><div class="demo-actions"><a class="inline-link" href="#/courses">Browse courses →</a><a class="inline-link" href="#/about">About this catalog →</a></div>';}
+ else if(path==='/courses'){outlet.innerHTML='<h2>Courses</h2><div class="repo-grid">'+courses.map(c=>`<article class="repo-card"><h3>${esc(c.title)}</h3><p>Instructor: ${esc(c.instructor)}</p><p>${c.credits} credits</p><a href="#/courses/${c.id}">View course details →</a></article>`).join('')+'</div>';}
+ else if(path.startsWith('/courses/')){const id=path.split('/')[2];const c=courses.find(x=>String(x.id)===id);outlet.innerHTML=c?`<p class="eyebrow">COURSE DETAILS · ID ${c.id}</p><h2>${esc(c.title)}</h2><p>${esc(c.description)}</p><p><strong>Instructor:</strong> ${esc(c.instructor)}</p><p><strong>Credits:</strong> ${c.credits}</p><a href="#/courses">← All courses</a>`:'<h2>Course not found</h2><a href="#/courses">Back to courses</a>';}
+ else if(path==='/about'){outlet.innerHTML='<h2>About</h2><p>This catalog demonstrates page navigation, a shared layout, active navigation links, dynamic course IDs, and a not-found route.</p>';}
+ else{outlet.innerHTML='<h2>404 — Page not found</h2><p>The requested page does not exist.</p><a href="#/">Return home</a>';}
+ }
+ nav.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.getAttribute('href').slice(1));}));
+ outlet.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1));}});
+ addEventListener('popstate',render);addEventListener('hashchange',render);render();
+})();
+  </script>
+</body>
+</html>

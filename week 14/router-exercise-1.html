@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Link vs. Anchor | Week 14</title>
+  <link rel="stylesheet" href="week14.css">
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Week 14</a>
+    <header class="page-header">
+      <p class="eyebrow">MONDAY · PRACTICE EXERCISE 01</p>
+      <h1>Link vs. Anchor</h1>
+      <p class="demo-instructions">Compare client-side navigation with a full document navigation. The demo works without external libraries, so it will not get stuck waiting for a CDN.</p>
+    </header>
+    <section class="demo-card">
+      <div id="navigation-demo">
+  <div class="demo-stat-grid">
+    <div class="demo-stat"><span>React state counter</span><strong id="counter">0</strong></div>
+    <div class="demo-stat"><span>Current route</span><strong id="current-route">/</strong></div>
+  </div>
+  <div id="route-content">
+    <h2>Navigation test</h2>
+    <p>Increase the counter, then try both navigation methods.</p>
+    <div class="demo-actions">
+      <button id="increase" type="button">Increase counter</button>
+      <a class="inline-link" id="router-link" href="#/profile-link">Navigate with Link →</a>
+      <a class="inline-link" href="?fullreload=1#/profile-anchor">Navigate with normal anchor →</a>
+    </div>
+  </div>
+  <p class="note">The Link-style navigation changes the route without reloading this page, so the counter is preserved. The ordinary anchor reloads the document and resets the counter.</p>
+  <details class="content-card"><summary><strong>React Router v6 pattern</strong></summary><pre>import { Link } from 'react-router-dom';
+
+&lt;Link to="/profile"&gt;Profile&lt;/Link&gt;
+
+// A normal anchor reloads the document:
+&lt;a href="/profile"&gt;Profile&lt;/a&gt;</pre></details>
+</div>
+    </section>
+    <footer>Web Programming · Week 14</footer>
+  </main>
+  <script>
+(() => {
+  let count = 0;
+  const counter = document.getElementById('counter');
+  const routeLabel = document.getElementById('current-route');
+  const content = document.getElementById('route-content');
+  function route() { return (location.hash.replace(/^#/, '') || '/').split('?')[0]; }
+  function render() {
+    const current = route();
+    routeLabel.textContent = current;
+    counter.textContent = String(count);
+    if (current === '/profile-link' || current === '/profile-anchor') {
+      const kind = current === '/profile-link' ? 'Link-style navigation' : 'Normal anchor navigation';
+      content.innerHTML = `<h2>Reached with ${kind}</h2><p>The browser is now at <code>${current}</code>.</p><p>Counter value: <strong>${count}</strong></p><button id="back-home" type="button">← Back to test</button>`;
+      document.getElementById('back-home').addEventListener('click', () => navigate('/'));
+    } else {
+      content.innerHTML = `<h2>Navigation test</h2><p>Increase the counter, then try both navigation methods.</p><div class="demo-actions"><button id="increase" type="button">Increase counter</button><a class="inline-link" id="router-link" href="#/profile-link">Navigate with Link →</a><a class="inline-link" href="?fullreload=1#/profile-anchor">Navigate with normal anchor →</a></div>`;
+      document.getElementById('increase').addEventListener('click', () => { count++; render(); });
+      document.getElementById('router-link').addEventListener('click', e => { e.preventDefault(); navigate('/profile-link'); });
+    }
+    counter.textContent = String(count);
+  }
+  function navigate(path) { history.pushState({}, '', `#${path}`); render(); }
+  document.getElementById('increase').addEventListener('click', () => { count++; render(); });
+  document.getElementById('router-link').addEventListener('click', e => { e.preventDefault(); navigate('/profile-link'); });
+  addEventListener('popstate', render);
+  addEventListener('hashchange', render);
+  render();
+})();
+  </script>
+</body>
+</html>

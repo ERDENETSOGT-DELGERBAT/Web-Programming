@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="color-scheme" content="light"><title>Fetch Post #1 | Week 14</title><link rel="stylesheet" href="week14.css"></head>
+<body><main class="container"><a class="back-link" href="index.html">← Back to Week 14</a><header class="page-header"><p class="eyebrow">FRIDAY · PRACTICE EXERCISE 02</p><h1>Fetch Post #1</h1><p class="demo-instructions">Fetch the first JSONPlaceholder post when the page opens. Test the loading, success, retry, and error states.</p></header><section class="demo-card"><div><div id="post-result" aria-live="polite" class="status"><span class="spinner"></span>Loading post #1…</div><button id="retry-post" type="button" disabled>Fetch post again</button>
+<details class="content-card"><summary><strong>React useEffect with cleanup</strong></summary><pre>useEffect(() => {
+  const controller = new AbortController();
+  async function fetchPost() {
+    try {
+      const res = await fetch(url, { signal: controller.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setPost(await res.json());
+    } catch (error) {
+      if (error.name !== 'AbortError') setError(error.message);
+    }
+  }
+  fetchPost();
+  return () => controller.abort();
+}, []);</pre></details></div></section><footer>Web Programming · Week 14</footer></main><script>
+(() => {
+ const out=document.getElementById('post-result'),retry=document.getElementById('retry-post');let controller=null;
+ async function load(){controller?.abort();controller=new AbortController();const active=controller;retry.disabled=true;out.className='status';out.innerHTML='<span class="spinner"></span>Loading post #1…';try{const res=await fetch('https://jsonplaceholder.typicode.com/posts/1',{signal:active.signal});if(!res.ok)throw new Error(`HTTP ${res.status}`);const post=await res.json();out.className='demo-result';out.innerHTML=`<p class="eyebrow">JSONPLACEHOLDER · POST ${post.id}</p><h2>${esc(post.title)}</h2><p>${esc(post.body)}</p><p class="note">User ID: ${post.userId}</p>`;}catch(err){if(err.name!=='AbortError'){out.className='error';out.textContent=`Error: ${err.message}`;}}finally{if(controller===active)retry.disabled=false;}}
+ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ retry.addEventListener('click',load);addEventListener('beforeunload',()=>controller?.abort());load();
+})();
+</script></body></html>

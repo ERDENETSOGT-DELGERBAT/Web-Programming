@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Navigate with Replace | Week 14</title>
+  <link rel="stylesheet" href="week14.css">
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Week 14</a>
+    <header class="page-header">
+      <p class="eyebrow">MONDAY · PRACTICE EXERCISE 03</p>
+      <h1>Navigate with Replace</h1>
+      <p class="demo-instructions">Submit a form and replace its history entry with the success route. Then test the browser Back button.</p>
+    </header>
+    <section class="demo-card">
+      <div id="replace-demo">
+  <form class="demo-form" id="success-form">
+    <label for="student-name">Your name</label><input id="student-name" placeholder="Enter your name" required>
+    <button type="submit">Submit successfully</button>
+  </form>
+  <div id="replace-output" class="demo-result" aria-live="polite">Submit the form to replace the current history entry with the success route.</div>
+  <details class="content-card"><summary><strong>React Router v6 pattern</strong></summary><pre>const navigate = useNavigate();
+
+// After a successful form submission:
+navigate('/success', { replace: true });</pre></details>
+</div>
+    </section>
+    <footer>Web Programming · Week 14</footer>
+  </main>
+  <script>
+(() => {
+ const form=document.getElementById('success-form'), nameInput=document.getElementById('student-name'), output=document.getElementById('replace-output');
+ function route(){return location.hash.replace(/^#/, '')||'/form';}
+ function render(){if(route().startsWith('/success')){const name=new URLSearchParams(route().split('?')[1]||'').get('name')||'Student';form.hidden=true;output.innerHTML=`<div class="demo-success"><h2>Submission successful</h2><p>Thank you, ${esc(name)}. The form route was replaced in browser history.</p><div class="demo-actions"><button id="new-form" type="button">Start a new submission</button><button class="secondary" id="go-back" type="button">Browser back</button></div><p class="note">Browser back should leave this page instead of returning to the submitted form.</p></div>`;document.getElementById('new-form').onclick=()=>navigate('/form');document.getElementById('go-back').onclick=()=>history.back();}else{form.hidden=false;output.textContent='Submit the form to replace the current history entry with the success route.';}}
+ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function navigate(p){history.pushState({},'',`#${p}`);render();}
+ form.addEventListener('submit',e=>{e.preventDefault();const name=nameInput.value.trim();if(!name)return;history.replaceState({submitted:true},'',`#/success?name=${encodeURIComponent(name)}`);render();});
+ if(!location.hash) history.replaceState({},'','#/form');
+ addEventListener('popstate',render);addEventListener('hashchange',render);render();
+})();
+  </script>
+</body>
+</html>
