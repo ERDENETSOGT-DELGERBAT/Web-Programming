@@ -1,9 +1,0 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reading URL Parameters | Week 14</title><link rel="stylesheet" href="week14.css"></head><body><main class="container"><a class="back-link" href="index.html">← Back to Week 14</a><header class="page-header"><p class="eyebrow">MONDAY · PRACTICE EXERCISE 02</p><h1>Reading URL Parameters</h1></header><section class="content-card"><h2>You have a route <code>/products/:productId/reviews/:reviewId</code>. Write the <code>useParams</code> call to read both parameters.</h2><div class="answer"><p><code>useParams()</code> returns an object containing the dynamic route parameters as strings.</p></div><pre><code>import { useParams } from &#x27;react-router-dom&#x27;;
-
-function ReviewDetail() {
-  const { productId, reviewId } = useParams();
-  return &lt;h2&gt;Review {reviewId} for Product {productId}&lt;/h2&gt;;
-}
-
-// /products/42/reviews/7
-// productId = &quot;42&quot;, reviewId = &quot;7&quot;</code></pre></section><footer>Web Programming · Week 14</footer></main></body></html>
