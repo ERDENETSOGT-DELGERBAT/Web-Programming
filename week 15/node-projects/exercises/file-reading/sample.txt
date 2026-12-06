@@ -1,1 +1,0 @@
-This sample file is used to compare synchronous and asynchronous reads in Node.js.
