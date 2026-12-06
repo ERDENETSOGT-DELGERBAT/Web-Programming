@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Navigate with Replace | Week 14</title>
+  <link rel="stylesheet" href="week14.css">
+  
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/react-router-dom@6.30.1/dist/umd/react-router-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.25.9/babel.min.js"></script>
+
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">← Back to Week 14</a>
+    <header class="page-header">
+      <p class="eyebrow">MONDAY · PRACTICE EXERCISE 03</p>
+      <h1>Navigate with Replace</h1>
+      <p class="demo-instructions">Submit this demo form. On success, use navigate("/success", { replace: true }) so the form route is replaced in browser history.</p>
+    </header>
+    <section class="demo-card">
+      <div id="root"><p class="status">Loading interactive exercise…</p></div>
+    </section>
+    <footer>Web Programming · Week 14</footer>
+  </main>
+  <script type="text/babel">
+const {useState}=React;
+const {HashRouter,Routes,Route,Link,useNavigate,Navigate}=ReactRouterDOM;
+function FormPage(){const [name,setName]=useState('');const navigate=useNavigate();return <form className="demo-form" onSubmit={e=>{e.preventDefault();if(name.trim())navigate('/success',{replace:true,state:{name:name.trim()}})}}><label>Your name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your name" required/></label><button type="submit" disabled={!name.trim()}>Submit successfully</button><p className="note">The successful submit replaces this route rather than adding another history entry.</p></form>}
+function Success(){const navigate=useNavigate();return <div className="demo-success"><h2>Submission successful</h2><p>The form route was replaced with this success route.</p><div className="demo-actions"><button onClick={()=>navigate('/form')}>Start a new submission</button><button className="secondary" onClick={()=>navigate(-1)}>Browser back</button></div><p className="note">Try Browser back. It leaves the success route instead of returning to the submitted form.</p></div>}
+function App(){return <HashRouter><Routes><Route path="/" element={<Navigate to="/form" replace/>}/><Route path="/form" element={<FormPage/>}/><Route path="/success" element={<Success/>}/></Routes></HashRouter>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>
