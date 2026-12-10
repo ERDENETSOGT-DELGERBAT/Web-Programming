@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercise 1 — Middleware</title><link rel="stylesheet" href="friday.css"></head><body>
+<header><div class="wrap"><div class="eyebrow">Practice Exercise 1</div><h1>Complete the middleware pipeline</h1><p>Middleware must either pass control to the next step or send a response.</p><nav><a href="index.html">← Friday overview</a><a href="exercise-2.html">Next: Exercise 2 →</a></nav></div></header>
+<main>
+<section class="panel"><h2>Your task</h2><p>A logger runs, then an authentication middleware. Choose what the middleware does. Watch whether the route is reached.</p>
+<div class="steps"><div class="step active" id="s1">1. Request</div><div class="step" id="s2">2. Logger</div><div class="step" id="s3">3. Middleware</div><div class="step" id="s4">4. Route</div><div class="step" id="s5">5. Response</div></div>
+<div class="actions"><button id="start">Start request</button><button class="secondary" id="next" disabled>Call next()</button><button class="secondary" id="respond" disabled>Send 401 response</button><button class="danger" id="forget" disabled>Do nothing (forget next)</button><button class="secondary" id="reset">Reset</button></div>
+<p id="status" class="status">Status: Ready</p><div class="result" id="trace" aria-live="polite">No request yet.</div>
+</section>
+<section class="panel"><h2>Express code pattern</h2><pre><code>function middleware(req, res, next) {
+  // Do some work...
+  next(); // continue to the next middleware or route
+}
+
+// OR stop here by sending a response:
+function requireAuth(req, res, next) {
+  if (!req.headers.authorization) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  next();
+}</code></pre>
+<div class="callout">Never call <code>next()</code> after sending a response. A middleware that neither calls <code>next()</code> nor sends a response leaves the request waiting.</div></section>
+<section class="panel"><h2>Check your understanding</h2><p>Why does the browser wait when middleware does nothing?</p><div class="actions"><button class="secondary" id="reveal">Show answer</button></div><p id="answer" hidden>The Express pipeline stops at that middleware. The route handler is never reached, and no response is sent, so the client waits until it times out.</p></section>
+</main><footer>Week 15 · Express.js & REST APIs</footer>
+<script>
+const $=id=>document.getElementById(id);let stage=0,lines=[];
+function show(){['s1','s2','s3','s4','s5'].forEach((id,i)=>$(id).classList.toggle('active',i===stage));$('trace').textContent=lines.join('\\n')||'No request yet.';}
+function reset(){stage=0;lines=[];$('status').textContent='Status: Ready';$('status').className='status';['next','respond','forget'].forEach(id=>$(id).disabled=true);$('start').disabled=false;show();}
+$('start').onclick=()=>{lines=['GET /api/profile received','Logger middleware: request logged'];stage=2;$('status').textContent='Status: Middleware is running';$('next').disabled=false;$('respond').disabled=false;$('forget').disabled=false;$('start').disabled=true;show();};
+$('next').onclick=()=>{lines.push('Middleware called next()','Route handler reached','res.json({ user: "Alice" }) → 200 OK');stage=4;$('status').textContent='Status: 200 OK — request completed';$('status').className='status good';['next','respond','forget'].forEach(id=>$(id).disabled=true);show();};
+$('respond').onclick=()=>{lines.push('Middleware sent res.status(401).json(...)','The route handler was skipped');stage=4;$('status').textContent='Status: 401 Unauthorized — response completed';$('status').className='status warning';['next','respond','forget'].forEach(id=>$(id).disabled=true);show();};
+$('forget').onclick=()=>{lines.push('Middleware did not call next() and did not send a response','Pipeline stopped here. Route handler was not reached.','Client waits until timeout.');stage=2;$('status').textContent='Status: Request hangs (no response)';$('status').className='status bad';['next','respond','forget'].forEach(id=>$(id).disabled=true);show();};
+$('reset').onclick=reset;$('reveal').onclick=()=>{$('answer').hidden=!$('answer').hidden;};reset();
+</script></body></html>

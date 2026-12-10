@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercise 4 — JSON Middleware Order</title><link rel="stylesheet" href="friday.css"></head><body>
+<header><div class="wrap"><div class="eyebrow">Practice Exercise 4</div><h1>Place express.json() correctly</h1><p>Express runs middleware and routes in the order they are registered.</p><nav><a href="index.html">← Friday overview</a><a href="exercise-3.html">Exercise 3</a><a href="mini-rest-api.html">Mini REST API →</a></nav></div></header>
+<main><section class="panel"><h2>Choose the order</h2><p>Send a POST request containing JSON. Move the JSON parser before or after the route, then observe <code>req.body</code>.</p>
+<div class="row"><div class="panel"><h3>Option A — parser first</h3><pre><code>app.use(express.json());
+app.post('/api/users', handler);</code></pre><button id="before">Use parser before route</button></div>
+<div class="panel"><h3>Option B — route first</h3><pre><code>app.post('/api/users', handler);
+app.use(express.json());</code></pre><button class="secondary" id="after">Use parser after route</button></div></div>
+<label for="body">Request JSON</label><textarea id="body" rows="3">{"name":"Jordan","email":"jordan@example.com"}</textarea><div class="actions"><button id="send">Send POST request</button></div>
+<p id="status" class="status">Current order: parser before route</p><div class="result" id="output">The parsed request body will appear here.</div>
+</section><section class="panel"><h2>Why the order matters</h2><p>When the parser is registered before the route, Express parses the JSON body before the handler runs. When it is registered after the route, it is too late for that route, so <code>req.body</code> is unavailable there.</p><pre><code>const express = require('express');
+const app = express();
+
+app.use(express.json()); // must come before routes
+
+app.post('/api/users', (req, res) => {
+  const { name, email } = req.body;
+  res.status(201).json({ name, email });
+});</code></pre></section></main><footer>Week 15 · Express.js & REST APIs</footer>
+<script>
+const $=id=>document.getElementById(id);let parserBefore=true;
+function order(){ $('status').textContent='Current order: parser '+(parserBefore?'before':'after')+' route';$('status').className='status '+(parserBefore?'good':'bad');}
+$('before').onclick=()=>{parserBefore=true;order();};$('after').onclick=()=>{parserBefore=false;order();};
+$('send').onclick=()=>{try{const payload=JSON.parse($('body').value);if(parserBefore){$('output').textContent=JSON.stringify({reqBody:payload,response:{status:201,message:'Route received parsed JSON'}},null,2);$('status').textContent='Status: 201 Created — req.body is available';$('status').className='status good';}else{$('output').textContent=JSON.stringify({reqBody:null,error:'req.body is undefined in this route because express.json() is registered later'},null,2);$('status').textContent='Status: route ran before the JSON parser';$('status').className='status bad';}}catch(e){$('output').textContent='Invalid JSON: '+e.message;}};order();
+</script></body></html>

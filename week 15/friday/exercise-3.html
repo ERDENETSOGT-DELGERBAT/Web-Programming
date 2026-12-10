@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercise 3 — Request Data</title><link rel="stylesheet" href="friday.css"></head><body>
+<header><div class="wrap"><div class="eyebrow">Practice Exercise 3</div><h1>Inspect request data</h1><p>Find the difference between <code>req.params</code>, <code>req.query</code>, and <code>req.body</code>.</p><nav><a href="index.html">← Friday overview</a><a href="exercise-2.html">Exercise 2</a><a href="exercise-4.html">Next: Exercise 4 →</a></nav></div></header>
+<main><section class="panel"><h2>Change the request</h2><label for="url">Request URL</label><input id="url" value="/api/users/42?page=2&search=kim">
+<label for="body">JSON body (for POST/PUT/PATCH)</label><textarea id="body" rows="4">{"name":"Kim","email":"kim@example.com"}</textarea><div class="actions"><button id="inspect">Inspect request</button><button class="secondary" id="example">Load another example</button></div>
+<div class="row"><div><h3>req.params</h3><div class="result" id="params">{}</div><p class="small">Named URL path segments, such as <code>:id</code>.</p></div><div><h3>req.query</h3><div class="result" id="query">{}</div><p class="small">Key-value pairs after <code>?</code> in the URL.</p></div><div><h3>req.body</h3><div class="result" id="bodyout">{}</div><p class="small">Data sent in the HTTP request body. JSON parsing requires <code>express.json()</code>.</p></div></div></section>
+<section class="panel"><h2>Route that matches this URL</h2><pre><code>app.get('/api/users/:id', (req, res) => {
+  res.json({
+    id: req.params.id,
+    page: req.query.page
+  });
+});</code></pre><div class="callout"><strong>Remember:</strong> values in <code>req.params</code> and <code>req.query</code> are strings. Convert them with <code>Number()</code> or <code>parseInt()</code> when you need numeric values.</div></section></main><footer>Week 15 · Express.js & REST APIs</footer>
+<script>
+const $=id=>document.getElementById(id);
+function inspect(){try{const raw=$('url').value.trim();const u=new URL(raw,'https://example.local');const parts=u.pathname.split('/').filter(Boolean);let params={};if(parts[0]==='api'&&parts[1]==='users'&&parts[2])params.id=parts[2];else if(parts[0]==='api'&&parts.length>=3)params={category:parts[1],id:parts[2]};const query=Object.fromEntries(u.searchParams.entries());const bodyText=$('body').value.trim();const body=bodyText?JSON.parse(bodyText):{};$('params').textContent=JSON.stringify(params,null,2);$('query').textContent=JSON.stringify(query,null,2);$('bodyout').textContent=JSON.stringify(body,null,2);}catch(e){$('bodyout').textContent='Invalid JSON: '+e.message;}}
+$('inspect').onclick=inspect;$('example').onclick=()=>{$('url').value='/api/search?q=shoes&page=2&limit=5';$('body').value='{}';inspect();};inspect();
+</script></body></html>
