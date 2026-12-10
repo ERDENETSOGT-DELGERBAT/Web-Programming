@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Capstone Project Planner</title><link rel="stylesheet" href="friday.css"></head>
+<body><header><div class="wrap"><div class="eyebrow">Week 15 · Capstone project</div><h1>Capstone Project Planner</h1><p>Choose a project idea and review the full-stack portfolio requirements from the lecture.</p><nav><a href="index.html">← Friday overview</a></nav></div></header>
+<main>
+<div class="callout"><strong>This is the separate capstone project brief.</strong> The React frontend, Express backend, API endpoints, deployment, and five-minute demo requirements below apply to the capstone. They are not extra requirements for the four Friday practice exercises.</div>
+<section><h2>Capstone Project Ideas</h2><div class="grid" id="ideas">
+<button class="idea" data-id="Task Manager"><h3>1. Task Manager</h3><p>React + Express CRUD, with local storage or in-memory data.</p></button>
+<button class="idea" data-id="Recipe Finder"><h3>2. Recipe Finder</h3><p>React + an open recipe API, with a favorites list.</p></button>
+<button class="idea" data-id="Student Grade Tracker"><h3>3. Student Grade Tracker</h3><p>Forms, table display, statistics.</p></button>
+<button class="idea" data-id="Weather Dashboard"><h3>4. Weather Dashboard</h3><p>React + OpenWeatherMap API + charts.</p></button>
+<button class="idea" data-id="Simple Blog"><h3>5. Simple Blog</h3><p>React frontend + Express API + JSON file storage.</p></button>
+<button class="idea" data-id="Portfolio Site"><h3>6. Portfolio Site</h3><p>Multi-page React with a contact-form backend.</p></button>
+</div><p class="callout"><strong>Selected idea:</strong> <span id="chosen">No idea selected yet.</span></p></section>
+<section class="panel"><h2>Capstone Portfolio Requirements</h2><div id="checks">
+<label class="checkrow"><input type="checkbox">Full-stack app: React frontend + Express API backend</label>
+<label class="checkrow"><input type="checkbox">At least 3 pages using React Router with proper navigation</label>
+<label class="checkrow"><input type="checkbox">At least 2 API endpoints with real data operations</label>
+<label class="checkrow"><input type="checkbox">Responsive design that works on mobile</label>
+<label class="checkrow"><input type="checkbox">GitHub repository with meaningful commit history</label>
+<label class="checkrow"><input type="checkbox">Deployed frontend (Vercel) + backend (Render or Railway)</label>
+<label class="checkrow"><input type="checkbox">README with description, screenshots, and setup instructions</label>
+<label class="checkrow"><input type="checkbox">Present a five-minute demo in the Week 15 Friday session</label>
+</div><p><strong><span id="done">0</span> of 8 requirements complete</strong></p><div class="progress"><span id="bar"></span></div></section>
+<section class="panel"><h2>Five-minute demo</h2><ol><li><strong>30 seconds:</strong> Introduce the idea and the problem it solves.</li><li><strong>1 minute:</strong> Show the React pages and navigation.</li><li><strong>2 minutes:</strong> Demonstrate the main features and real API operations.</li><li><strong>1 minute:</strong> Explain the Express backend and endpoints.</li><li><strong>30 seconds:</strong> Show deployment and summarize what you built.</li></ol></section>
+<section class="panel"><h2>What We've Built</h2><table><tbody>
+<tr><th>Weeks 1–3</th><td>HTML structure, semantic markup, CSS, Flexbox/Grid</td></tr>
+<tr><th>Weeks 4–6</th><td>JavaScript DOM, events, forms, fetch, async/await</td></tr>
+<tr><th>Weeks 7–8</th><td>Accessibility (WCAG), performance optimization</td></tr>
+<tr><th>Week 9</th><td>Git version control, GitHub Pages deployment</td></tr>
+<tr><th>Week 10</th><td>ES6+ features, Promises, modern JavaScript</td></tr>
+<tr><th>Weeks 11–13</th><td>React: components, state, effects, forms, routing</td></tr>
+<tr><th>Weeks 14–15</th><td>API integration, Node.js, Express REST API</td></tr>
+</tbody></table><div class="callout"><strong>Frontend + Backend + Deployment = the full web stack.</strong></div></section>
+</main><footer>Web Programming · K0126_002 · Capstone Project</footer>
+<script>
+const buttons=[...document.querySelectorAll('.idea')];buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.toggle('selected',x===b));document.getElementById('chosen').textContent=b.dataset.id;}));
+const boxes=[...document.querySelectorAll('#checks input')];function update(){const n=boxes.filter(b=>b.checked).length;document.getElementById('done').textContent=n;document.getElementById('bar').style.width=(n/boxes.length*100)+'%';}boxes.forEach(b=>b.addEventListener('change',update));update();
+</script></body></html>
